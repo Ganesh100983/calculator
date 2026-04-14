@@ -1,67 +1,51 @@
-# Devin-like Coding Assistant
+# Calculator
 
-A Streamlit-based AI coding assistant powered by Langchain and OpenAI, capable of writing, editing, running, and debugging code in any programming language, with GitHub integration.
+A simple command-line calculator written in Python.
 
 ## Features
+- Basic arithmetic operations: addition, subtraction, multiplication, division.
+- Supports parentheses for grouping.
+- Handles floating point numbers.
+- Graceful error handling for division by zero and invalid input.
 
-- **Multi-language support**: Write and run code in Python, JavaScript, Java, C++, and more.
-- **File editing**: Edit existing files with precise string replacements.
-- **Code execution**: Run code snippets or scripts using built-in tools.
-- **Git integration**: Commit changes and push to GitHub repositories.
-- **Interactive UI**: Chat-based interface using Streamlit.
+## Installation
 
-## Setup
+```bash
+# Clone the repository
+git clone https://github.com/Ganesh100983/calculator.git
+cd calculator
 
-1. **Install UV** (if not already installed):
-   ```
-   pip install uv
-   ```
+# (Optional) Create a virtual environment
+python -m venv venv
+source venv/bin/activate  # On Windows use `venv\Scripts\activate`
 
-2. **Clone or navigate to the project**:
-   ```
-   cd d:\pythonwork\CodingAssistantBot
-   ```
-
-3. **Install dependencies**:
-   ```
-   uv sync
-   ```
-
-4. **Set up environment variables**:
-   - Copy `.env` and add your Groq API key:
-     ```
-     GROQ_API_KEY=gsk-your-actual-api-key
-     ```
-
-5. **Set up Git** (if using GitHub integration):
-   - Initialize git if not done: `git init`
-   - Add remote: `git remote add origin https://github.com/yourusername/yourrepo.git`
-   - Ensure you have push access.
-
-## Running the App
-
+# Install dependencies (if any)
+pip install -r requirements.txt
 ```
-uv run streamlit run main.py
-```
-
-Open the provided URL in your browser to interact with the assistant.
 
 ## Usage
 
-- Type your coding requests in the chat input, e.g., "Create a Python function to calculate factorial."
-- The assistant can:
-  - Generate code
-  - Edit files
-  - Run code
-  - Debug issues
-  - Commit changes to git
+```bash
+python calculator.py
+```
 
-## System Prompt
+You will be prompted to enter an expression:
 
-The agent uses a custom system prompt designed to handle coding tasks across languages, emphasizing best practices and tool usage.
+```
+Enter expression: (2 + 3) * 4
+Result: 20
+```
 
-## Requirements
+## Running Tests
 
-- Python 3.11+
-- Groq API key
-- Git (for version control features)
+```bash
+python -m unittest discover tests
+```
+
+## Contributing
+
+Feel free to open issues or pull requests. Please follow the existing coding style.
+
+## License
+
+MIT License.

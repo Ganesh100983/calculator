@@ -14,16 +14,23 @@ def run_command(command: str):
 
 @tool
 def edit_file(file_path: str, old_string: str, new_string: str):
-    """Edit a file by replacing the first occurrence of old_string with new_string. Provide exact strings."""
+    """Edit a file by replacing the first occurrence of old_string with new_string. For new files, use empty old_string."""
     try:
-        with open(file_path, 'r') as f:
-            content = f.read()
-        if old_string not in content:
-            return "Old string not found in file."
-        new_content = content.replace(old_string, new_string, 1)
-        with open(file_path, 'w') as f:
-            f.write(new_content)
-        return "File edited successfully."
+        if old_string == "":
+            # Create new file
+            with open(file_path, 'w') as f:
+                f.write(new_string)
+            return "File created successfully."
+        else:
+            # Edit existing file
+            with open(file_path, 'r') as f:
+                content = f.read()
+            if old_string not in content:
+                return "Old string not found in file."
+            new_content = content.replace(old_string, new_string, 1)
+            with open(file_path, 'w') as f:
+                f.write(new_content)
+            return "File edited successfully."
     except Exception as e:
         return str(e)
 
